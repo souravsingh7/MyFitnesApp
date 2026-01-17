@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: AI-Recommendation
+
+  data:
+    mongodb:
+      # Use template with placeholders
+      uri: mongodb+srv://${mongodb.username}:${mongodb.password}@${mongodb.host}/${mongodb.database}
+
+  kafka:
+    bootstrap-servers: ${kafka.bootstrap-servers:localhost:9092}
+
+    consumer:
+      group-id: airecommendation-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.fitness.airecommendation.model.Activity
+        spring.json.trusted.packages: "*"
+
+# MongoDB Configuration (encrypted password)
+mongodb:
+  host: myfitnessapp.gfontrj.mongodb.net
+  database: airecommendationdb
+  username: xaviersingh2000_db_user
+  password: '{cipher}2f96001c52b7f02db15199e7105443b2797182f376721580f1811e00385b66c35ba6b702f06b1049f6f16d189e0f5208'
+
+# Gemini API Configuration
+gemini:
+  api:
+    # URL is public - no need to encrypt
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+    # API key is sensitive - keep encrypted
+    key: '{cipher}cc5e3bec4d443dbfd5bf8c19bd8da879835caa35bb395ad0a19e3ff1bd98b2a22bdff9c4c13d8ca1d9bc5ef03de682493aa47c56383c01b0ea225e5796f3b1f1'
+
+# Kafka Configuration
+kafka:
+  bootstrap-servers: localhost:9092
+  topic:
+    name: activity-events
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8083

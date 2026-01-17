@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://dpg-d5759ae3jp1c73aom890-a.singapore-postgres.render.com:5432/fitnessmicrouser
+    username: fitnessmicrouser_user
+    password: '{cipher}f152e990af4a58b6b3a9ac0234539682fba687de7b202ca415f54a34b0738432457e8665fda2650cafbd82c0a2ff50a596ff610c9119aebf8dee32b8f4e28d93'
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+keycloak:
+  auth-server-url: http://localhost:8181
+  realm: master
+  target-realm: fitness-realm
+  admin-username: admin
+  admin-password: '{cipher}98deecd59eb13a770f52a4bb00d52792e9c91e504473f7af04ebd24bcc606c79'
+  admin-client-id: admin-cli
+  client-id: api-gateway
+  client-secret: '{cipher}b622ba1c90e97787a4f3e4f7cfde5e3daef75862660e5927e5156b90ec3650cfb53022e45d5b129f62d3a14b8c5bcee640226f6fc987023eb5e17feb73cf572c'
+  token-uri: ${keycloak.auth-server-url}/realms/${keycloak.target-realm}/protocol/openid-connect/token
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8081

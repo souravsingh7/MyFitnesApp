@@ -1,0 +1,30 @@
+spring:
+  data:
+    mongodb:
+      # Use placeholder for password
+      uri: mongodb+srv://xaviersingh2000_db_user:${MONGODB_PASSWORD}@myfitnessapp.gfontrj.mongodb.net/myfitnessdb
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+# Encrypted MongoDB password
+mongodb:
+  password: '{cipher}2f96001c52b7f02db15199e7105443b2797182f376721580f1811e00385b66c35ba6b702f06b1049f6f16d189e0f5208'
+
+# Define password property for URI substitution
+MONGODB_PASSWORD: ${mongodb.password}
+
+kafka:
+  topic:
+    name: activity-events
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8082
